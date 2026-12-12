@@ -1,0 +1,17 @@
+{
+  "name": "vertika-connect-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page Vertika Connect — site estático (HTML/CSS/JS). Node é usado só para compilar o CSS e o pacote de ícones; o servidor de produção não precisa de Node.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./site/assets/css/main.css --minify",
+    "build:icons": "esbuild ./src/icons.js --bundle --minify --format=iife --outfile=./site/assets/vendor/lucide-icons.min.js",
+    "build": "npm run build:css && npm run build:icons",
+    "dev": "tailwindcss -i ./src/input.css -o ./site/assets/css/main.css --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^3.4.17",
+    "lucide": "^1.90.0"
+  }
+}
